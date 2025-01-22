@@ -534,11 +534,15 @@ namespace LanguageNarrow_sk {
   LSTR MSG_FILAMENTUNLOAD_E               = _UxGT("Vysunúť filament *");
   LSTR MSG_FILAMENTUNLOAD_ALL             = _UxGT("Vysunúť všetko");
 
-  LSTR MSG_ATTACH_MEDIA                   = _UxGT("Načítať SD kartu");
+  LSTR MSG_ATTACH_MEDIA                   = _UxGT("Načítať kartu");
   LSTR MSG_ATTACH_SD                      = _UxGT("Načítať SD kartu");
   LSTR MSG_ATTACH_USB                     = _UxGT("Načítať USB disk");
   LSTR MSG_CHANGE_MEDIA                   = _UxGT("Vymeniť kartu");
+  LSTR MSG_CHANGE_SD                      = _UxGT("Vymeniť SD kartu");
+  LSTR MSG_CHANGE_USB                     = _UxGT("Vymeniť USB disk");
   LSTR MSG_RELEASE_MEDIA                  = _UxGT("Odpojiť kartu");
+  LSTR MSG_RELEASE_SD                     = _UxGT("Odpojiť SD kartu");
+  LSTR MSG_RELEASE_USB                    = _UxGT("Odpojiť USB disk");
   LSTR MSG_RUN_AUTOFILES                  = _UxGT("Auto-štart");
 
   LSTR MSG_ZPROBE_OUT                     = _UxGT("Sonda Z mimo podl.");

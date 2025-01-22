@@ -155,7 +155,7 @@ namespace LanguageNarrow_an {
   LSTR MSG_FILAMENTCHANGE                 = _UxGT("Cambear filamento");
   LSTR MSG_FILAMENTCHANGE_E               = _UxGT("Cambear filamento *");
 
-  LSTR MSG_ATTACH_MEDIA                   = _UxGT("Encetan. media");
+  LSTR MSG_ATTACH_MEDIA                   = _UxGT("Encetan. tarcheta");
   LSTR MSG_ATTACH_SD                      = _UxGT("Encetan. SD");
   LSTR MSG_ATTACH_USB                     = _UxGT("Encetan. USB");
   LSTR MSG_CHANGE_MEDIA                   = _UxGT("Cambiar tarcheta");

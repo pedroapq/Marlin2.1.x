@@ -322,11 +322,15 @@ namespace LanguageNarrow_pt_br {
   LSTR MSG_FILAMENTUNLOAD_E               = _UxGT("Descarreg. Filamento *");
   LSTR MSG_FILAMENTUNLOAD_ALL             = _UxGT("Descarregar Todos");
 
-  LSTR MSG_ATTACH_MEDIA                   = _UxGT("Iniciar cartão SD");
+  LSTR MSG_ATTACH_MEDIA                   = _UxGT("Iniciar mídia");
   LSTR MSG_ATTACH_SD                      = _UxGT("Iniciar cartão SD");
   LSTR MSG_ATTACH_USB                     = _UxGT("Iniciar flash USB");
-  LSTR MSG_CHANGE_MEDIA                   = _UxGT("Trocar SD");
-  LSTR MSG_RELEASE_MEDIA                  = _UxGT("Liberar SD");
+  LSTR MSG_CHANGE_MEDIA                   = _UxGT("Trocar mídia");
+  LSTR MSG_CHANGE_SD                      = _UxGT("Trocar cartão SD");
+  LSTR MSG_CHANGE_USB                     = _UxGT("Trocar flash USB");
+  LSTR MSG_RELEASE_MEDIA                  = _UxGT("Ejetar mídia");
+  LSTR MSG_RELEASE_SD                     = _UxGT("Ejetar cartão SD");
+  LSTR MSG_RELEASE_USB                    = _UxGT("Ejetar flash USB");
   LSTR MSG_RUN_AUTOFILES                  = _UxGT("Início automático");
 
   LSTR MSG_ZPROBE_OUT                     = _UxGT("Sonda fora da mesa");

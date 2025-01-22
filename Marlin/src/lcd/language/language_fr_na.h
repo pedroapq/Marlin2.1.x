@@ -393,12 +393,18 @@ namespace LanguageNarrow_fr_na {
   LSTR MSG_FILAMENTUNLOAD_E               = _UxGT("Retrait filament *");
   LSTR MSG_FILAMENTUNLOAD_ALL             = _UxGT("Retirer tout");
 
-  LSTR MSG_ATTACH_MEDIA                   = _UxGT("Charger le SD");
+  LSTR MSG_ATTACH_MEDIA                   = _UxGT("Charger le media");
   LSTR MSG_ATTACH_SD                      = _UxGT("Charger le SD");
   LSTR MSG_ATTACH_USB                     = _UxGT("Charger le USB");
   LSTR MSG_CHANGE_MEDIA                   = _UxGT("Actualiser media");
+  LSTR MSG_CHANGE_SD                      = _UxGT("Actualiser SD");
+  LSTR MSG_CHANGE_USB                     = _UxGT("Actualiser USB");
   LSTR MSG_RELEASE_MEDIA                  = _UxGT("Retirer le media");
+  LSTR MSG_RELEASE_SD                     = _UxGT("Retirer le SD");
+  LSTR MSG_RELEASE_USB                    = _UxGT("Retirer le USB");
   LSTR MSG_RUN_AUTOFILES                  = _UxGT("Exec. auto.gcode");
+  LSTR MSG_RUN_AUTOFILES_SD               = _UxGT("Exec. SD auto.g");
+  LSTR MSG_RUN_AUTOFILES_USB              = _UxGT("Exec. USB auto.g");
 
   LSTR MSG_ZPROBE_OUT                     = _UxGT("Sonde Z hors lit");
   LSTR MSG_SKEW_FACTOR                    = _UxGT("Facteur ecart");

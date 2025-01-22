@@ -418,11 +418,15 @@ namespace LanguageNarrow_sv {
   LSTR MSG_FILAMENTUNLOAD_E               = _UxGT("Lossa *");
   LSTR MSG_FILAMENTUNLOAD_ALL             = _UxGT("Lossa All");
 
-  LSTR MSG_ATTACH_MEDIA                   = _UxGT("Bifoga SD-kort");
+  LSTR MSG_ATTACH_MEDIA                   = _UxGT("Bifoga Media");
   LSTR MSG_ATTACH_SD                      = _UxGT("Bifoga SD-kort");
   LSTR MSG_ATTACH_USB                     = _UxGT("Bifoga USB-minne");
   LSTR MSG_CHANGE_MEDIA                   = _UxGT("Byt Media");
+  LSTR MSG_CHANGE_SD                      = _UxGT("Byt SD-kort");
+  LSTR MSG_CHANGE_USB                     = _UxGT("Byt USB-minne");
   LSTR MSG_RELEASE_MEDIA                  = _UxGT("Släpp Media");
+  LSTR MSG_RELEASE_SD                     = _UxGT("Släpp SD-kort");
+  LSTR MSG_RELEASE_USB                    = _UxGT("Släpp USB-minne");
   LSTR MSG_RUN_AUTOFILES                  = _UxGT("Autostarta Filer");
 
   LSTR MSG_ZPROBE_OUT                     = _UxGT("Z Sond Utanför Bädd");
