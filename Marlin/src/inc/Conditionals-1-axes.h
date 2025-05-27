@@ -555,3 +555,43 @@
 #define ARRAY_BY_EXTRUDERS1(v1) ARRAY_N_1(EXTRUDERS, v1)
 #define ARRAY_BY_HOTENDS(V...) ARRAY_N(HOTENDS, V)
 #define ARRAY_BY_HOTENDS1(v1) ARRAY_N_1(HOTENDS, v1)
+
+//
+// Compatibility for review - REMOVE BEFORE MERGE
+//
+#if !defined(DEFAULT_KP) && defined(DEFAULT_Kp)
+  #define DEFAULT_KP DEFAULT_Kp
+#endif
+#if !defined(DEFAULT_KI) && defined(DEFAULT_Ki)
+  #define DEFAULT_KI DEFAULT_Ki
+#endif
+#if !defined(DEFAULT_KD) && defined(DEFAULT_Kd)
+  #define DEFAULT_KD DEFAULT_Kd
+#endif
+#if !defined(DEFAULT_KP_LIST) && defined(DEFAULT_Kp_LIST)
+  #define DEFAULT_KP_LIST DEFAULT_Kp_LIST
+#endif
+#if !defined(DEFAULT_KI_LIST) && defined(DEFAULT_Ki_LIST)
+  #define DEFAULT_KI_LIST DEFAULT_Ki_LIST
+#endif
+#if !defined(DEFAULT_KD_LIST) && defined(DEFAULT_Kd_LIST)
+  #define DEFAULT_KD_LIST DEFAULT_Kd_LIST
+#endif
+#if !defined(DEFAULT_BED_KP) && defined(DEFAULT_bedKp)
+  #define DEFAULT_BED_KP DEFAULT_bedKp
+#endif
+#if !defined(DEFAULT_BED_KI) && defined(DEFAULT_bedKi)
+  #define DEFAULT_BED_KI DEFAULT_bedKi
+#endif
+#if !defined(DEFAULT_BED_KD) && defined(DEFAULT_bedKd)
+  #define DEFAULT_BED_KD DEFAULT_bedKd
+#endif
+#if !defined(DEFAULT_CHAMBER_KP) && defined(DEFAULT_chamberKp)
+  #define DEFAULT_CHAMBER_KP DEFAULT_chamberKp
+#endif
+#if !defined(DEFAULT_CHAMBER_KI) && defined(DEFAULT_chamberKi)
+  #define DEFAULT_CHAMBER_KI DEFAULT_chamberKi
+#endif
+#if !defined(DEFAULT_CHAMBER_KD) && defined(DEFAULT_chamberKd)
+  #define DEFAULT_CHAMBER_KD DEFAULT_chamberKd
+#endif
