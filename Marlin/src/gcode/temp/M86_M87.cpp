@@ -21,9 +21,10 @@
  */
 
 /**
- * gcode/temp/M86_M87.cpp
+ * temp/M86_M87.cpp
  *
- * Hotend Idle Timeout
+ * M86: Hotend Idle Timeout
+ * M87: Disable Hotend Idle Timeout
  */
 
 #include "../../inc/MarlinConfigPre.h"

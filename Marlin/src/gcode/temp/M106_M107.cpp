@@ -20,6 +20,13 @@
  *
  */
 
+/**
+ * temp/M106_M107.cpp
+ *
+ * M106: Set Fan Speed
+ * M107: Fan Off
+ */
+
 #include "../../inc/MarlinConfig.h"
 
 #if HAS_FAN

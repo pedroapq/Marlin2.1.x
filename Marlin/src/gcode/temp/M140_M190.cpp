@@ -21,9 +21,10 @@
  */
 
 /**
- * gcode/temp/M140_M190.cpp
+ * temp/M140_M190.cpp
  *
- * Bed target temperature control
+ * M140: Set Bed Temperature
+ * M190: Wait for Bed Temperature
  */
 
 #include "../../inc/MarlinConfig.h"

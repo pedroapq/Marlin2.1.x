@@ -20,6 +20,13 @@
  *
  */
 
+/**
+ * calibrate/G34_M422.cpp
+ *
+ * G34: Z Steppers Auto-Alignment
+ * M422: Set Z Motor XY
+ */
+
 #include "../../inc/MarlinConfigPre.h"
 
 #if ANY(Z_MULTI_ENDSTOPS, Z_STEPPER_AUTO_ALIGN)

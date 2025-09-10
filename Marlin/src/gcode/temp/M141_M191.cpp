@@ -21,9 +21,10 @@
  */
 
 /**
- * gcode/temp/M141_M191.cpp
+ * temp/M141_M191.cpp
  *
- * Chamber target temperature control
+ * M141: Set Chamber Temperature
+ * M191: Wait for Chamber Temperature
  */
 
 #include "../../inc/MarlinConfig.h"

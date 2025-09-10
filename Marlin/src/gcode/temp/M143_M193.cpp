@@ -21,9 +21,10 @@
  */
 
 /**
- * gcode/temp/M143_M193.cpp
+ * temp/M143_M193.cpp
  *
- * Laser Cooler target temperature control
+ * M143: Set Laser Cooler Temperature
+ * M193: Wait For Laser Cooler Temperature
  */
 
 #include "../../inc/MarlinConfig.h"

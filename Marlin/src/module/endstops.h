@@ -22,7 +22,7 @@
 #pragma once
 
 /**
- * endstops.h - manages endstops
+ * module/endstops.h - Manages endstops
  */
 
 #include "../inc/MarlinConfig.h"

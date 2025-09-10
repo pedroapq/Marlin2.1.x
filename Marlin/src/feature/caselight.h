@@ -21,10 +21,14 @@
  */
 #pragma once
 
+/**
+ * feature/caselight.h
+ */
+
 #include "../inc/MarlinConfig.h"
 
 #if CASE_LIGHT_IS_COLOR_LED
-  #include "leds/leds.h" // for LED1Color_t
+  #include "leds/leds.h" // For LED1Color_t
 #endif
 
 class CaseLight {
