@@ -38,12 +38,16 @@
 
 #include "tft.h"
 
+#define DEBUG_OUT 1
+#include "../../core/debug_out.h"
+
 Touch touch;
 
 bool Touch::enabled = true;
 int16_t Touch::x, Touch::y;
 touch_control_t Touch::controls[];
 touch_control_t *Touch::current_control;
+touch_event_t Touch::touch_event;
 uint16_t Touch::controls_count;
 millis_t Touch::next_touch_ms = 0,
          Touch::time_to_hold,
@@ -65,7 +69,7 @@ void Touch::init() {
   enable();
 }
 
-void Touch::add_control(TouchControlType type, uint16_t x, uint16_t y, uint16_t width, uint16_t height, intptr_t data) {
+void Touch::add_control(TouchControlType type, uint16_t x, uint16_t y, uint16_t width, uint16_t height, intptr_t data, int32_t index) {
   if (controls_count == MAX_CONTROLS) return;
 
   controls[controls_count].type = type;
@@ -74,6 +78,7 @@ void Touch::add_control(TouchControlType type, uint16_t x, uint16_t y, uint16_t 
   controls[controls_count].width = width;
   controls[controls_count].height = height;
   controls[controls_count].data = data;
+  controls[controls_count].index = index;
   controls_count++;
 }
 
@@ -149,25 +154,45 @@ void Touch::idle() {
 
 void Touch::touch(touch_control_t *control) {
   switch (control->type) {
+
     #if ENABLED(TOUCH_SCREEN_CALIBRATION)
       case CALIBRATE:
         if (touch_calibration.handleTouch(x, y)) ui.refresh();
         break;
     #endif
 
-    case MENU_SCREEN: ui.goto_screen((screenFunc_t)control->data); break;
-    case BACK: ui.goto_previous_screen(); break;
+    case MENU_SCREEN:
+      ui.goto_screen(screenFunc_t(control->data));
+      break;
+
+    case BACK:
+      ui.goto_previous_screen();
+      break;
+
     case MENU_CLICK:
       TERN_(SINGLE_TOUCH_NAVIGATION, ui.encoderPosition = control->data);
+      // fall-thru
+    case CLICK:
       ui.lcd_clicked = true;
       break;
-    case CLICK: ui.lcd_clicked = true; break;
+
     #if HAS_RESUME_CONTINUE
       case RESUME_CONTINUE: extern bool wait_for_user; wait_for_user = false; break;
     #endif
-    case CANCEL:  ui.encoderPosition = 0; ui.selection = false; ui.lcd_clicked = true; break;
-    case CONFIRM: ui.encoderPosition = 1; ui.selection = true; ui.lcd_clicked = true; break;
+
+    case CANCEL:
+      ui.encoderPosition = 0;
+      ui.selection = false;
+      ui.lcd_clicked = true;
+      break;
+    case CONFIRM:
+      ui.encoderPosition = 1;
+      ui.selection = true;
+      ui.lcd_clicked = true;
+      break;
+
     case MENU_ITEM: ui.encoderPosition = control->data; ui.refresh(); break;
+
     case PAGE_UP:
       encoderTopLine = encoderTopLine > LCD_HEIGHT ? encoderTopLine - LCD_HEIGHT : 0;
       ui.encoderPosition = ui.encoderPosition > LCD_HEIGHT ? ui.encoderPosition - LCD_HEIGHT : 0;
@@ -175,15 +200,30 @@ void Touch::touch(touch_control_t *control) {
       break;
     case PAGE_DOWN:
       encoderTopLine = (encoderTopLine + 2 * LCD_HEIGHT < screen_items) ? encoderTopLine + LCD_HEIGHT : screen_items - LCD_HEIGHT;
-      ui.encoderPosition = ui.encoderPosition + LCD_HEIGHT < (uint32_t)screen_items ? ui.encoderPosition + LCD_HEIGHT : screen_items;
+      ui.encoderPosition = ui.encoderPosition + LCD_HEIGHT < uint32_t(screen_items) ? ui.encoderPosition + LCD_HEIGHT : screen_items;
       ui.refresh();
       break;
-    case SLIDER:    hold(control); ui.encoderPosition = (x - control->x) * control->data / control->width; break;
-    case INCREASE:  hold(control, repeat_delay - 5); TERN(AUTO_BED_LEVELING_UBL, ui.external_control ? bedlevel.encoder_diff++ : ui.encoderPosition++, ui.encoderPosition++); break;
-    case DECREASE:  hold(control, repeat_delay - 5); TERN(AUTO_BED_LEVELING_UBL, ui.external_control ? bedlevel.encoder_diff-- : ui.encoderPosition--, ui.encoderPosition--); break;
+
+    case SLIDER:
+      hold(control);
+      ui.encoderPosition = (x - control->x) * control->data / control->width;
+      break;
+
+    case INCREASE:
+    case DECREASE: {
+      const int32_t step = control->type == INCREASE ? 1 : -1;
+      if (control->data != 0) step *= control->data;
+      hold(control, repeat_delay - 5);
+      #if ENABLED(AUTO_BED_LEVELING_UBL)
+        ui.external_control ? bedlevel.encoder_diff += step : ui.encoderPosition += step
+      #else
+        ui.encoderPosition += step;
+      #endif
+    } break;
+
     case HEATER: {
-      ui.clear_for_drawing();
       const int8_t heater = control->data;
+      ui.clear_for_drawing();
       switch (heater) {
         default: // Hotend
           #if HAS_HOTEND
@@ -254,8 +294,18 @@ void Touch::touch(touch_control_t *control) {
       case UBL: hold(control, UBL_REPEAT_DELAY); ui.encoderPosition += control->data; break;
     #endif
 
+    case MOVE_AXIS:
+      ui.goto_screen(screenFunc_t(ui.move_axis_screen));
+      break;
+
     // TODO: TOUCH could receive data to pass to the callback
-    case BUTTON: ((screenFunc_t)control->data)(); break;
+    case BUTTON: (screenFunc_t(control->data))(); break;
+    case CALLBACK:
+      DEBUG_ECHOLNPGM("Previous event value: ", touch_event.index);
+      touch_event.index = control->index;
+      DEBUG_ECHOLNPGM("Create touch event: ", touch_event.index);
+      (touch_handler_t(control->data))(&touch_event);
+      break;
 
     default: break;
   }
