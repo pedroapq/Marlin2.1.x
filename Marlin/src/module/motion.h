@@ -62,22 +62,6 @@ extern xyz_pos_t cartes;
   extern abce_pos_t delta;
 #endif
 
-#if HAS_ABL_NOT_UBL
-  extern feedRate_t xy_probe_feedrate_mm_s;
-  #define XY_PROBE_FEEDRATE_MM_S xy_probe_feedrate_mm_s
-#elif defined(XY_PROBE_FEEDRATE)
-  #define XY_PROBE_FEEDRATE_MM_S MMM_TO_MMS(XY_PROBE_FEEDRATE)
-#else
-  #define XY_PROBE_FEEDRATE_MM_S PLANNER_XY_FEEDRATE_MM_S
-#endif
-
-#ifdef Z_PROBE_FEEDRATE_SLOW
-  constexpr feedRate_t z_probe_slow_mm_s = MMM_TO_MMS(Z_PROBE_FEEDRATE_SLOW);
-#endif
-#ifdef Z_PROBE_FEEDRATE_FAST
-  constexpr feedRate_t z_probe_fast_mm_s = MMM_TO_MMS(Z_PROBE_FEEDRATE_FAST);
-#endif
-
 /**
  * Feed rates are often configured with mm/m
  * but the planner and stepper like mm/s units.
@@ -106,6 +90,9 @@ FORCE_INLINE feedRate_t homing_feedrate(const AxisEnum a) {
   return MMM_TO_MMS(v);
 }
 
+/**
+ * Homing bump feedrate (mm/s)
+ */
 feedRate_t get_homing_bump_feedrate(const AxisEnum axis);
 
 /**
@@ -118,6 +105,28 @@ extern feedRate_t feedrate_mm_s;
  */
 extern int16_t feedrate_percentage;
 #define MMS_SCALED(V) ((V) * 0.01f * feedrate_percentage)
+
+#if HAS_ABL_NOT_UBL
+  extern feedRate_t xy_probe_feedrate_mm_s;
+  #define XY_PROBE_FEEDRATE_MM_S xy_probe_feedrate_mm_s
+#elif defined(XY_PROBE_FEEDRATE)
+  #define XY_PROBE_FEEDRATE_MM_S MMM_TO_MMS(XY_PROBE_FEEDRATE)
+#else
+  #if HAS_Y_AXIS
+    #define XY_PROBE_FEEDRATE_MM_S MMM_TO_MMS((homing_feedrate_mm_m.x + homing_feedrate_mm_m.y) / 2)
+  #elif HAS_X_AXIS
+    #define XY_PROBE_FEEDRATE_MM_S MMM_TO_MMS(homing_feedrate_mm_m.x)
+  #else
+    #define XY_PROBE_FEEDRATE_MM_S 60.0f
+  #endif
+#endif
+
+#ifdef Z_PROBE_FEEDRATE_SLOW
+  constexpr feedRate_t z_probe_slow_mm_s = MMM_TO_MMS(Z_PROBE_FEEDRATE_SLOW);
+#endif
+#ifdef Z_PROBE_FEEDRATE_FAST
+  constexpr feedRate_t z_probe_fast_mm_s = MMM_TO_MMS(Z_PROBE_FEEDRATE_FAST);
+#endif
 
 // The active extruder (tool). Set with T<extruder> command.
 #if HAS_MULTI_EXTRUDER
