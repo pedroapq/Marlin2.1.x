@@ -389,11 +389,15 @@ namespace LanguageNarrow_ro {
   LSTR MSG_FILAMENTUNLOAD_E               = _UxGT("Scoatere Filament *");
   LSTR MSG_FILAMENTUNLOAD_ALL             = _UxGT("Scoate Tot");
 
-  LSTR MSG_ATTACH_MEDIA                   = _UxGT("Atasare card SD");
+  LSTR MSG_ATTACH_MEDIA                   = _UxGT("Atasare media");
   LSTR MSG_ATTACH_SD                      = _UxGT("Atasare card SD");
   LSTR MSG_ATTACH_USB                     = _UxGT("Atasare FD USB");
   LSTR MSG_CHANGE_MEDIA                   = _UxGT("Inlocuire Media");
+  LSTR MSG_CHANGE_SD                      = _UxGT("Inlocuire card SD");
+  LSTR MSG_CHANGE_USB                     = _UxGT("Inlocuire FD USB");
   LSTR MSG_RELEASE_MEDIA                  = _UxGT("Eliberare Media");
+  LSTR MSG_RELEASE_SD                     = _UxGT("Eliberare card SD");
+  LSTR MSG_RELEASE_USB                    = _UxGT("Eliberare FD USB");
   LSTR MSG_RUN_AUTOFILES                  = _UxGT("Autostart");
 
   LSTR MSG_ZPROBE_OUT                     = _UxGT("Z Probe Past Bed");

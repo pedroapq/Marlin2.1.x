@@ -432,11 +432,15 @@ namespace LanguageNarrow_hu {
   LSTR MSG_FILAMENTUNLOAD_E               = _UxGT("Szál eltávolítás *");
   LSTR MSG_FILAMENTUNLOAD_ALL             = _UxGT("Mindet eltávolít");
 
-  LSTR MSG_ATTACH_MEDIA                   = _UxGT("Tároló SD");
+  LSTR MSG_ATTACH_MEDIA                   = _UxGT("Tároló");
   LSTR MSG_ATTACH_SD                      = _UxGT("Tároló SD");
   LSTR MSG_ATTACH_USB                     = _UxGT("Tároló USB");
   LSTR MSG_CHANGE_MEDIA                   = _UxGT("Tároló csere");
+  LSTR MSG_CHANGE_SD                      = _UxGT("Tároló SD csere");
+  LSTR MSG_CHANGE_USB                     = _UxGT("Tároló USB csere");
   LSTR MSG_RELEASE_MEDIA                  = _UxGT("Tároló Kiadása");
+  LSTR MSG_RELEASE_SD                     = _UxGT("Tároló SD Kiadása");
+  LSTR MSG_RELEASE_USB                    = _UxGT("Tároló USB Kiadása");
   LSTR MSG_RUN_AUTOFILES                  = _UxGT("Fájl auto. futtatás");
 
   LSTR MSG_ZPROBE_OUT                     = _UxGT("Z szonda tálcán kivül");

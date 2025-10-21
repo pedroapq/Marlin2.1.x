@@ -394,8 +394,14 @@ namespace LanguageNarrow_gl {
   LSTR MSG_ATTACH_SD                      = _UxGT("Iniciar SD");
   LSTR MSG_ATTACH_USB                     = _UxGT("Iniciar USB");
   LSTR MSG_CHANGE_MEDIA                   = _UxGT("Cambiar ") MEDIA_TYPE_GL;
+  LSTR MSG_CHANGE_SD                      = _UxGT("Cambiar SD");
+  LSTR MSG_CHANGE_USB                     = _UxGT("Cambiar USB");
   LSTR MSG_RELEASE_MEDIA                  = _UxGT("Lanzar ") MEDIA_TYPE_GL;
+  LSTR MSG_RELEASE_SD                     = _UxGT("Lanzar SD");
+  LSTR MSG_RELEASE_USB                    = _UxGT("Lanzar USB");
   LSTR MSG_RUN_AUTOFILES                  = _UxGT("Autoarranque");
+  LSTR MSG_RUN_AUTOFILES_SD               = _UxGT("Autoarranque SD");
+  LSTR MSG_RUN_AUTOFILES_USB              = _UxGT("Autoarranque USB");
 
   LSTR MSG_ZPROBE_OUT                     = _UxGT("Sonda-Z fóra Cama");
   LSTR MSG_SKEW_FACTOR                    = _UxGT("Factor de Desviación");

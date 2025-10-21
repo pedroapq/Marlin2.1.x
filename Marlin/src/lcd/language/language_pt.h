@@ -143,10 +143,16 @@ namespace LanguageNarrow_pt {
   LSTR MSG_FILAMENTCHANGE                 = _UxGT("Trocar filamento");
   LSTR MSG_FILAMENTCHANGE_E               = _UxGT("Trocar filamento *");
 
-  LSTR MSG_ATTACH_MEDIA                   = _UxGT("Inici. cartão SD");
+  LSTR MSG_ATTACH_MEDIA                   = _UxGT("Inici. mídia");
   LSTR MSG_ATTACH_SD                      = _UxGT("Inici. cartão SD");
   LSTR MSG_ATTACH_USB                     = _UxGT("Inici. flash USB");
-  LSTR MSG_CHANGE_MEDIA                   = _UxGT("Trocar cartão SD");
+  LSTR MSG_CHANGE_MEDIA                   = _UxGT("Trocar mídia");
+  LSTR MSG_CHANGE_SD                      = _UxGT("Trocar cartão SD");
+  LSTR MSG_CHANGE_USB                     = _UxGT("Trocar flash USB");
+  LSTR MSG_RELEASE_MEDIA                  = _UxGT("Ejetar mídia");
+  LSTR MSG_RELEASE_SD                     = _UxGT("Ejetar cartão SD");
+  LSTR MSG_RELEASE_USB                    = _UxGT("Ejetar flash USB");
+  LSTR MSG_RUN_AUTOFILES                  = _UxGT("Início automático");
 
   LSTR MSG_ZPROBE_OUT                     = _UxGT("Sensor fora/base");
   LSTR MSG_ZPROBE_XOFFSET                 = _UxGT("Desvio X");

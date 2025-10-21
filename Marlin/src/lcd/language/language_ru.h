@@ -436,12 +436,18 @@ namespace LanguageNarrow_ru {
   LSTR MSG_FILAMENTUNLOAD_E                 = _UxGT("Убрать филамент *");
   LSTR MSG_FILAMENTUNLOAD_ALL               = _UxGT("Выгрузить всё");
 
-  LSTR MSG_ATTACH_MEDIA                     = _UxGT("Установить SD карту");
+  LSTR MSG_ATTACH_MEDIA                     = _UxGT("Установить медиа");
   LSTR MSG_ATTACH_SD                        = _UxGT("Установить SD карту");
   LSTR MSG_ATTACH_USB                       = _UxGT("Монтировать USB"); // Установить флешка
-  LSTR MSG_CHANGE_MEDIA                     = _UxGT("Сменить SD карту");
-  LSTR MSG_RELEASE_MEDIA                    = _UxGT("Освободить SD карту");
+  LSTR MSG_CHANGE_MEDIA                     = _UxGT("Сменить медиа");
+  LSTR MSG_CHANGE_SD                        = _UxGT("Сменить SD карту");
+  LSTR MSG_CHANGE_USB                       = _UxGT("Сменить USB");
+  LSTR MSG_RELEASE_MEDIA                    = _UxGT("Освободить медиа");
+  LSTR MSG_RELEASE_SD                       = _UxGT("Освободить SD карту");
+  LSTR MSG_RELEASE_USB                      = _UxGT("Освободить USB");
   LSTR MSG_RUN_AUTOFILES                    = _UxGT("Автостарт");
+  LSTR MSG_RUN_AUTOFILES_SD                 = _UxGT("Автостарт SD карту");
+  LSTR MSG_RUN_AUTOFILES_USB                = _UxGT("Автостарт USB");
 
   LSTR MSG_ZPROBE_OUT                       = _UxGT("Z-зонд вне стола");
   LSTR MSG_SKEW_FACTOR                      = _UxGT("Фактор перекоса");

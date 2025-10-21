@@ -313,9 +313,13 @@ namespace LanguageNarrow_vi {
   LSTR MSG_ATTACH_MEDIA                   = _UxGT("Khởi tạo phương tiện");                // Attach media
   LSTR MSG_ATTACH_SD                      = _UxGT("Khởi tạo thẻ SD");                     // Attach SD Card
   LSTR MSG_ATTACH_USB                     = _UxGT("Khởi tạo thanh USB");                  // Attach USB Drive
-  LSTR MSG_CHANGE_MEDIA                   = _UxGT("Thay phương tiện");                    // Change midea
-  LSTR MSG_RELEASE_MEDIA                  = _UxGT("Phát hành phương tiện");
-  LSTR MSG_RUN_AUTOFILES                  = _UxGT("Khởi chạy tự động");                    // Autostart
+  LSTR MSG_CHANGE_MEDIA                   = _UxGT("Thay phương tiện");                    // Change media
+  LSTR MSG_CHANGE_SD                      = _UxGT("Thay thẻ SD");                         // Change SD
+  LSTR MSG_CHANGE_USB                     = _UxGT("Thay thanh USB");                      // Change USB
+  LSTR MSG_RELEASE_MEDIA                  = _UxGT("Phát hành phương tiện");               // Release media
+  LSTR MSG_RELEASE_SD                     = _UxGT("Phát hành thẻ SD");                    // Release SD
+  LSTR MSG_RELEASE_USB                    = _UxGT("Phát hành thanh USB");                 // Release USB
+  LSTR MSG_RUN_AUTOFILES                  = _UxGT("Khởi chạy tự động");                   // Autostart
 
   LSTR MSG_ZPROBE_OUT                     = _UxGT("Đầu Dò Z qua bàn");                    // Z Probe past bed
   LSTR MSG_SKEW_FACTOR                    = _UxGT("Hệ số nghiêng");                       // Skew Factor
