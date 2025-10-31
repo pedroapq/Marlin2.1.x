@@ -1069,8 +1069,8 @@ static void wifi_gcode_exec(uint8_t * const cmd_line) {
                 }
                 card.openFileRead(cur_name);
                 if (card.isFileOpen()) {
-                  //saved_feedrate_percentage = feedrate_percentage;
-                  feedrate_percentage = 100;
+                  //saved_feedrate_percentage = motion.feedrate_percentage;
+                  motion.feedrate_percentage = 100;
                   TERN_(HAS_EXTRUDERS, planner.set_flow(0, 100));
                   TERN_(HAS_MULTI_EXTRUDER, planner.set_flow(1, 100));
                   card.startOrResumeFilePrinting();
@@ -2102,7 +2102,7 @@ void get_wifi_commands() {
             TERN_(HAS_MARLINUI_MENU, wait_for_user = false);
           }
           if (strcmp_P(command, PSTR("M112")) == 0) kill(FPSTR(M112_KILL_STR), nullptr, true);
-          if (strcmp_P(command, PSTR("M410")) == 0) quickstop_stepper();
+          if (strcmp_P(command, PSTR("M410")) == 0) motion.quickstop_stepper();
         #endif
 
         // Add the command to the queue

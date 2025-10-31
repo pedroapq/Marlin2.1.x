@@ -43,7 +43,7 @@
  */
 void GcodeSuite::G27() {
   // Don't allow nozzle parking without homing first
-  if (homing_needed_error()) return;
+  if (motion.homing_needed_error()) return;
   nozzle.park(parser.ushortval('P'));
   TERN_(SOVOL_SV06_RTS, RTS_MoveAxisHoming());
 }
