@@ -149,7 +149,7 @@ public:
        * Return whether the given position is within the bed, and whether the nozzle
        * can reach the position required to put the probe at the given position.
        *
-       * Example: For a probe offset of -10,+10, then for the probe to reach 0,0 the
+       * EXAMPLE: For a probe offset of -10,+10, then for the probe to reach 0,0 the
        *          nozzle must be able to reach +10,-10.
        */
       static bool can_reach(const float rx, const float ry, const bool probe_relative=true) {
@@ -238,7 +238,7 @@ public:
   static bool deploy(const bool no_return=false) { return set_deployed(true, no_return); }
   static bool stow(const bool no_return=false)   { return set_deployed(false, no_return); }
 
-  #if HAS_BED_PROBE || HAS_LEVELING
+  #if ANY(HAS_BED_PROBE, HAS_LEVELING)
     #if IS_KINEMATIC
       static constexpr float probe_radius(const xy_pos_t &probe_offset_xy=offset_xy) {
         return float(PRINTABLE_RADIUS) - _MAX(PROBING_MARGIN, HYPOT(probe_offset_xy.x, probe_offset_xy.y));
