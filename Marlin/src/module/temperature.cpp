@@ -430,6 +430,12 @@ PGMSTR(str_t_heating_failed, STR_T_HEATING_FAILED);
 // HAS_FAN does not include CONTROLLER_FAN
 #if HAS_FAN
 
+  #if ENABLED(EDITABLE_MAX_FAN_SPEED)
+    uint8_t Temperature::max_fan_speed = MAX_FAN_SPEED;
+  #else
+    constexpr uint8_t Temperature::max_fan_speed;
+  #endif
+
   uint8_t Temperature::fan_speed[FAN_COUNT] = ARRAY_N_1(FAN_COUNT, FAN_OFF_PWM);
 
   #if ENABLED(EXTRA_FAN_SPEED)

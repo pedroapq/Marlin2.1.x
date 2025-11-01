@@ -52,6 +52,9 @@
  *   S<int>    Speed between 0-255
  *   P<index>  Fan index, if more than one fan
  *
+ * With EDITABLE_MAX_FAN_SPEED enabled:
+ *  F<int>   Max fan speed (128-255)
+ *
  * With EXTRA_FAN_SPEED:
  *   T<int>  Restore/Use/Set Temporary Speed:
  *     T1      Restore previous speed after T2
@@ -63,6 +66,11 @@ void GcodeSuite::M106() {
   if (pfan >= _CNT_P) return;
   if (FAN_IS_REDUNDANT(pfan)) return;
 
+  #if ENABLED(EDITABLE_MAX_FAN_SPEED)
+    if (parser.seenval('F'))
+      thermalManager.max_fan_speed = _MAX(parser.value_byte(), 128);
+  #endif
+
   #if ENABLED(EXTRA_FAN_SPEED)
     const uint16_t t = parser.intval('T');
     if (t > 0) {
@@ -71,7 +79,7 @@ void GcodeSuite::M106() {
     }
   #endif
 
-  const uint16_t dspeed = parser.seen_test('A') ? thermalManager.fan_speed[active_extruder] : 255;
+  const uint16_t dspeed = parser.seen_test('A') ? thermalManager.fan_speed[active_extruder] : 255U;
 
   uint16_t speed = dspeed;
 
@@ -86,9 +94,14 @@ void GcodeSuite::M106() {
   if (!got_preset && parser.seenval('S'))
     speed = parser.value_ushort();
 
-  TERN_(FOAMCUTTER_XYUV, speed *= 2.55f); // Get command in % of max heat
+  TERN_(FOAMCUTTER_XYUV, speed = (speed * 255U) / 100U); // Get command in % of max heat
 
-  // Set speed, with constraint
+  #if ENABLED(EDITABLE_MAX_FAN_SPEED) || MAX_FAN_SPEED < 255
+    // Set speed, with constraint < max_fan_speed
+    NOMORE(speed, thermalManager.max_fan_speed);
+  #endif
+
+  // Set speed, with constraint <= 255
   thermalManager.set_fan_speed(pfan, speed);
 
   TERN_(LASER_SYNCHRONOUS_M106_M107, planner.buffer_sync_block(BLOCK_BIT_SYNC_FANS));
