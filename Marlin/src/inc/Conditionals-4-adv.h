@@ -1613,3 +1613,13 @@
 #if ALL(SPI_FLASH, HAS_MEDIA, MARLIN_DEV_MODE)
   #define SPI_FLASH_BACKUP 1
 #endif
+
+//
+// Compatibility for review - REMOVE BEFORE MERGE
+//
+#if !defined(DEFAULT_KC) && defined(DEFAULT_Kc)
+  #define DEFAULT_KC DEFAULT_Kc
+#endif
+#if !defined(DEFAULT_KF) && defined(DEFAULT_Kf)
+  #define DEFAULT_KF DEFAULT_Kf
+#endif
