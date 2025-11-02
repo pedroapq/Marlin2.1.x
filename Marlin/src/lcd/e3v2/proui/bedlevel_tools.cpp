@@ -77,7 +77,7 @@ bool drawing_mesh = false;
 
   void BedLevelTools::manualValueUpdate(const uint8_t mesh_x, const uint8_t mesh_y, bool undefined/*=false*/) {
     MString<MAX_CMD_SIZE> cmd;
-    cmd.set(F("M421 I"), mesh_x, 'J', mesh_y, 'Z', p_float_t(current_position.z, 3));
+    cmd.set(F("M421 I"), mesh_x, 'J', mesh_y, 'Z', p_float_t(motion.position.z, 3));
     if (undefined) cmd += F(" N");
     gcode.process_subcommands_now(cmd);
     planner.synchronize();
@@ -126,7 +126,7 @@ bool drawing_mesh = false;
 
   void BedLevelTools::manualValueUpdate(const uint8_t mesh_x, const uint8_t mesh_y) {
     gcode.process_subcommands_now(
-      TS(F("G29 I"), mesh_x, 'J', mesh_y, 'Z', p_float_t(current_position.z, 3))
+      TS(F("G29 I"), mesh_x, 'J', mesh_y, 'Z', p_float_t(motion.position.z, 3))
     );
     planner.synchronize();
   }
@@ -142,8 +142,8 @@ void BedLevelTools::manualMove(const uint8_t mesh_x, const uint8_t mesh_y, bool 
     gcode.process_subcommands_now(TS(F("G42 F4000 I"), mesh_x, F(" J"), mesh_y));
   }
   planner.synchronize();
-  current_position.z = goto_mesh_value ? bedlevel.z_values[mesh_x][mesh_y] : Z_CLEARANCE_BETWEEN_PROBES;
-  planner.buffer_line(current_position, homing_feedrate(Z_AXIS), active_extruder);
+  motion.position.z = goto_mesh_value ? bedlevel.z_values[mesh_x][mesh_y] : Z_CLEARANCE_BETWEEN_PROBES;
+  planner.buffer_line(motion.position, motion.homing_feedrate(Z_AXIS), motion.extruder);
   planner.synchronize();
   if (!zmove) hmiReturnScreen();
 }

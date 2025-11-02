@@ -54,8 +54,8 @@ float segments_per_second = DEFAULT_SEGMENTS_PER_SECOND;
                 b_sin = sin(RADIANS(SUM_TERN(MP_SCARA, b, a))) * L2,
                 b_cos = cos(RADIANS(SUM_TERN(MP_SCARA, b, a))) * L2;
 
-    cartes.x = a_cos + b_cos + scara_offset.x;  // theta
-    cartes.y = a_sin + b_sin + scara_offset.y;  // phi
+    motion.cartes.x = a_cos + b_cos + scara_offset.x;  // theta
+    motion.cartes.y = a_sin + b_sin + scara_offset.y;  // phi
 
     /*
       DEBUG_ECHOLNPGM(
@@ -66,7 +66,7 @@ float segments_per_second = DEFAULT_SEGMENTS_PER_SECOND;
         " b_sin=", b_sin,
         " b_cos=", b_cos
       );
-      DEBUG_ECHOLNPGM(" cartes (X,Y) = "(cartes.x, ", ", cartes.y, ")");
+      DEBUG_ECHOLNPGM(" cartes (X,Y) = "(motion.cartes.x, ", ", motion.cartes.y, ")");
     //*/
   }
 
@@ -76,23 +76,23 @@ float segments_per_second = DEFAULT_SEGMENTS_PER_SECOND;
 
   void scara_set_axis_is_at_home(const AxisEnum axis) {
     if (axis == Z_AXIS)
-      current_position.z = Z_HOME_POS;
+      motion.position.z = Z_HOME_POS;
     else {
       // MORGAN_SCARA uses a Cartesian XY home position
       xyz_pos_t homeposition = { X_HOME_POS, Y_HOME_POS, Z_HOME_POS };
       //DEBUG_ECHOLNPGM_P(PSTR("homeposition X"), homeposition.x, SP_Y_LBL, homeposition.y);
 
-      delta = homeposition;
-      forward_kinematics(delta.a, delta.b);
-      current_position[axis] = cartes[axis];
+      motion.delta = homeposition;
+      forward_kinematics(motion.delta.a, motion.delta.b);
+      motion.position[axis] = motion.cartes[axis];
 
-      //DEBUG_ECHOLNPGM_P(PSTR("Cartesian X"), current_position.x, SP_Y_LBL, current_position.y);
-      update_software_endstops(axis);
+      //DEBUG_ECHOLNPGM_P(PSTR("Cartesian X"), motion.position.x, SP_Y_LBL, motion.position.y);
+      motion.update_software_endstops(axis);
     }
   }
 
   /**
-   * Morgan SCARA Inverse Kinematics. Results are stored in 'delta'.
+   * Morgan SCARA Inverse Kinematics. Results are stored in 'motion.delta'.
    *
    * See https://reprap.org/forum/read.php?185,283327
    *
@@ -127,11 +127,11 @@ float segments_per_second = DEFAULT_SEGMENTS_PER_SECOND;
     // Angle of Arm2
     PSI = ATAN2(S2, C2);
 
-    delta.set(DEGREES(THETA), DEGREES(SUM_TERN(MORGAN_SCARA, PSI, THETA)), raw.z);
+    motion.delta.set(DEGREES(THETA), DEGREES(SUM_TERN(MORGAN_SCARA, PSI, THETA)), raw.z);
 
     /*
       DEBUG_POS("SCARA IK", raw);
-      DEBUG_POS("SCARA IK", delta);
+      DEBUG_POS("SCARA IK", motion.delta);
       DEBUG_ECHOLNPGM("  SCARA (x,y) ", sx, ",", sy, " C2=", C2, " S2=", S2, " Theta=", THETA, " Psi=", PSI);
     //*/
   }
@@ -140,7 +140,7 @@ float segments_per_second = DEFAULT_SEGMENTS_PER_SECOND;
 
   void scara_set_axis_is_at_home(const AxisEnum axis) {
     if (axis == Z_AXIS)
-      current_position.z = Z_HOME_POS;
+      motion.position.z = Z_HOME_POS;
     else {
       // MP_SCARA uses arm angles for AB home position
       #ifndef SCARA_OFFSET_THETA1
@@ -153,11 +153,11 @@ float segments_per_second = DEFAULT_SEGMENTS_PER_SECOND;
       //DEBUG_ECHOLNPGM("homeposition A:", homeposition.a, " B:", homeposition.b);
 
       inverse_kinematics(homeposition);
-      forward_kinematics(delta.a, delta.b);
-      current_position[axis] = cartes[axis];
+      forward_kinematics(motion.delta.a, motion.delta.b);
+      motion.position[axis] = motion.cartes[axis];
 
-      //DEBUG_ECHOLNPGM_P(PSTR("Cartesian X"), current_position.x, SP_Y_LBL, current_position.y);
-      update_software_endstops(axis);
+      //DEBUG_ECHOLNPGM_P(PSTR("Cartesian X"), motion.position.x, SP_Y_LBL, motion.position.y);
+      motion.update_software_endstops(axis);
     }
   }
 
@@ -167,11 +167,11 @@ float segments_per_second = DEFAULT_SEGMENTS_PER_SECOND;
                 THETA1 = THETA3 + ACOS((sq(c) + sq(L1) - sq(L2)) / (2.0f * c * L1)),
                 THETA2 = THETA3 - ACOS((sq(c) + sq(L2) - sq(L1)) / (2.0f * c * L2));
 
-    delta.set(DEGREES(THETA1), DEGREES(THETA2), raw.z);
+    motion.delta.set(DEGREES(THETA1), DEGREES(THETA2), raw.z);
 
     /*
       DEBUG_POS("SCARA IK", raw);
-      DEBUG_POS("SCARA IK", delta);
+      DEBUG_POS("SCARA IK", motion.delta);
       SERIAL_ECHOLNPGM("  SCARA (x,y) ", x, ",", y," Theta1=", THETA1, " Theta2=", THETA2);
     //*/
   }
@@ -182,17 +182,17 @@ float segments_per_second = DEFAULT_SEGMENTS_PER_SECOND;
 
   void scara_set_axis_is_at_home(const AxisEnum axis) {
     if (axis == Z_AXIS)
-      current_position.z = Z_HOME_POS;
+      motion.position.z = Z_HOME_POS;
     else {
       xyz_pos_t homeposition = { X_HOME_POS, Y_HOME_POS, Z_HOME_POS };
       //DEBUG_ECHOLNPGM_P(PSTR("homeposition X"), homeposition.x, SP_Y_LBL, homeposition.y, SP_Z_LBL, homeposition.z);
 
       inverse_kinematics(homeposition);
-      forward_kinematics(delta.a, delta.b, delta.c);
-      current_position[axis] = cartes[axis];
+      forward_kinematics(motion.delta.a, motion.delta.b, motion.delta.c);
+      motion.position[axis] = motion.cartes[axis];
 
-      //DEBUG_ECHOLNPGM_P(PSTR("Cartesian X"), current_position.x, SP_Y_LBL, current_position.y);
-      update_software_endstops(axis);
+      //DEBUG_ECHOLNPGM_P(PSTR("Cartesian X"), motion.position.x, SP_Y_LBL, motion.position.y);
+      motion.update_software_endstops(axis);
     }
   }
 
@@ -210,9 +210,9 @@ float segments_per_second = DEFAULT_SEGMENTS_PER_SECOND;
   // Home YZ together, then X (or all at once). Based on quick_home_xy & home_delta
   void home_TPARA() {
     // Init the current position of all carriages to 0,0,0
-    current_position.reset();
+    motion.position.reset();
     destination.reset();
-    sync_plan_position();
+    motion.sync_plan_position();
 
     // Disable stealthChop if used. Enable diag1 pin on driver.
     #if ENABLED(SENSORLESS_HOMING)
@@ -221,19 +221,19 @@ float segments_per_second = DEFAULT_SEGMENTS_PER_SECOND;
       TERN_(Z_SENSORLESS, sensorless_t stealth_states_z = start_sensorless_homing_per_axis(Z_AXIS));
     #endif
 
-    //const int x_axis_home_dir = TOOL_X_HOME_DIR(active_extruder);
+    //const int x_axis_home_dir = TOOL_X_HOME_DIR(motion.extruder);
 
     //const xy_pos_t pos { max_length(X_AXIS), max_length(Y_AXIS) };
     //const float mlz = max_length(X_AXIS),
 
     // Move all carriages together linearly until an endstop is hit.
-    //do_blocking_move_to_xy_z(pos, mlz, homing_feedrate(Z_AXIS));
+    //motion.blocking_move_xy_z(pos, mlz, motion.homing_feedrate(Z_AXIS));
 
     // Set the homing current for all motors
     TERN_(HAS_HOMING_CURRENT, set_homing_current(Z_AXIS));
 
-    current_position.set(0, 0, max_length(Z_AXIS));
-    line_to_current_position(homing_feedrate(Z_AXIS));
+    motion.position.set(0, 0, max_length(Z_AXIS));
+    motion.line_to_current_position(motion.homing_feedrate(Z_AXIS));
     planner.synchronize();
 
     // Restore the homing current for all motors
@@ -250,17 +250,17 @@ float segments_per_second = DEFAULT_SEGMENTS_PER_SECOND;
 
     // At least one motor has reached its endstop.
     // Now re-home each motor separately.
-    homeaxis(A_AXIS);
-    homeaxis(C_AXIS);
-    homeaxis(B_AXIS);
+    motion.homeaxis(A_AXIS);
+    motion.homeaxis(C_AXIS);
+    motion.homeaxis(B_AXIS);
 
     // Set all carriages to their home positions
     // Do this here all at once for Delta, because
     // XYZ isn't ABC. Applying this per-tower would
     // give the impression that they are the same.
-    LOOP_NUM_AXES(i) set_axis_is_at_home((AxisEnum)i);
+    LOOP_NUM_AXES(i) motion.set_axis_is_at_home((AxisEnum)i);
 
-    sync_plan_position();
+    motion.sync_plan_position();
   }
 
   void inverse_kinematics(const xyz_pos_t &raw) {
@@ -291,7 +291,7 @@ float segments_per_second = DEFAULT_SEGMENTS_PER_SECOND;
                 // Elbow motor angle measured from horizontal, same frame as shoulder  (r+)
                 PSI = PHI + GAMMA;
 
-    delta.set(DEGREES(THETA), DEGREES(PHI), DEGREES(PSI));
+    motion.delta.set(DEGREES(THETA), DEGREES(PHI), DEGREES(PSI));
 
     //SERIAL_ECHOLNPGM(" SCARA (x,y,z) ", spos.x, ",", spos.y, ",", spos.z, " Rho=", RHO, " Rho2=", RHO2, " Theta=", THETA, " Phi=", PHI, " Psi=", PSI, " Gamma=", GAMMA);
   }

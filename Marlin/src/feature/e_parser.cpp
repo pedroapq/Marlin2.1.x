@@ -54,10 +54,7 @@ extern bool wait_for_user, wait_for_heatup;
 #endif
 
 #if ENABLED(REALTIME_REPORTING_COMMANDS)
-  // From motion.h, which cannot be included here
-  void report_current_position_moving();
-  void quickpause_stepper();
-  void quickresume_stepper();
+  #include "../module/motion.h"
 #endif
 
 void EmergencyParser::update(EmergencyParser::State &state, const uint8_t c) {
@@ -206,9 +203,9 @@ void EmergencyParser::update(EmergencyParser::State &state, const uint8_t c) {
             case EP_M876SN: hostui.handle_response(M876_reason); break;
           #endif
           #if ENABLED(REALTIME_REPORTING_COMMANDS)
-            case EP_GRBL_STATUS: report_current_position_moving(); break;
-            case EP_GRBL_PAUSE: quickpause_stepper(); break;
-            case EP_GRBL_RESUME: quickresume_stepper(); break;
+            case EP_GRBL_STATUS: motion.report_position_moving(); break;
+            case EP_GRBL_PAUSE: motion.quickpause_stepper(); break;
+            case EP_GRBL_RESUME: motion.quickresume_stepper(); break;
           #endif
           #if ENABLED(SOFT_RESET_VIA_SERIAL)
             case EP_KILL: hal.reboot(); break;
