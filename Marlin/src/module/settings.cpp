@@ -917,10 +917,6 @@ void MarlinSettings::postprocess() {
 
       #if ENABLED(CLASSIC_JERK)
         EEPROM_WRITE(planner.max_jerk);
-        #if HAS_LINEAR_E_JERK
-          dummyf = float(DEFAULT_EJERK);
-          EEPROM_WRITE(dummyf);
-        #endif
       #else
         const xyze_pos_t planner_max_jerk = LOGICAL_AXIS_ARRAY(5, 10, 10, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4);
         EEPROM_WRITE(planner_max_jerk);
@@ -1979,9 +1975,6 @@ void MarlinSettings::postprocess() {
 
         #if ENABLED(CLASSIC_JERK)
           EEPROM_READ(planner.max_jerk);
-          #if HAS_LINEAR_E_JERK
-            EEPROM_READ(dummyf);
-          #endif
         #else
           for (uint8_t q = LOGICAL_AXES; q--;) EEPROM_READ(dummyf);
         #endif
