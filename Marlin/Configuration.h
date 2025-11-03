@@ -2796,6 +2796,7 @@
 //  Set this option if CLOCKWISE causes values to DECREASE
 //
 //#define REVERSE_ENCODER_DIRECTION
+//#define REVERSIBLE_ENCODER  // Enable menu option to toggle direction
 
 //
 // This option reverses the encoder direction for navigating LCD menus.
