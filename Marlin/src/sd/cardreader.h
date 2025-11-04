@@ -126,17 +126,26 @@ public:
 
   static DiskIODriver* diskIODriver() { return driver; }
 
-  #if HAS_SDCARD
-    typedef TERN(NEED_SD2CARD_SDIO, DiskIODriver_SDIO, DiskIODriver_SPI_SD) sdcard_driver_t;
+  #if NEED_SD2CARD_SPI
+    typedef DiskIODriver_SPI_SD sdcard_driver_t;
     static sdcard_driver_t media_driver_sdcard;
   #endif
-
+  #if NEED_SD2CARD_SDIO
+    typedef DiskIODriver_SDIO sdiocard_driver_t;
+    static sdiocard_driver_t media_driver_sdiocard;
+  #endif
   #if HAS_USB_FLASH_DRIVE
     static DiskIODriver_USBFlash media_driver_usbFlash;
   #endif
 
   static void selectMediaSDCard() {
-    #if HAS_SDCARD
+    #if NEED_SD2CARD_SPI
+      changeMedia(&media_driver_sdcard);
+    #endif
+  }
+
+  static void selectMediaSDIOCard() {
+    #if NEED_SD2CARD_SDIO
       changeMedia(&media_driver_sdcard);
     #endif
   }
@@ -150,11 +159,14 @@ public:
   static bool isSDCardSelected() {
     return TERN0(HAS_SDCARD, TERN1(HAS_MULTI_VOLUME, driver == &media_driver_sdcard));
   }
+  static bool isSDIOCardSelected() {
+    return TERN0(NEED_SD2CARD_SDIO, TERN1(HAS_MULTI_VOLUME, driver == &media_driver_sdcard));
+  }
   static bool isFlashDriveSelected() {
     return TERN0(HAS_USB_FLASH_DRIVE, TERN1(HAS_MULTI_VOLUME, driver == &media_driver_usbFlash));
   }
   static bool isMediaSelected() {
-    return isSDCardSelected() || isFlashDriveSelected();
+    return isSDCardSelected() || isSDIOCardSelected() || isFlashDriveSelected();
   }
 
   /**
@@ -190,6 +202,9 @@ public:
 
   static bool isSDCardMounted() {
     return isMounted() && isSDCardSelected();
+  }
+  static bool isSDIOCardMounted() {
+    return isMounted() && isSDIOCardSelected();
   }
   static bool isFlashDriveMounted() {
     return isMounted() && isFlashDriveSelected();
